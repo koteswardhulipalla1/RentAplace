@@ -1,0 +1,54 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  
+  <!-- Categories Filter -->
+  <div class="flex overflow-x-auto space-x-8 pb-4 mb-6 scrollbar-hide">
+    <div *ngFor="let cat of categories" (click)="filterByCategory(cat)" class="flex flex-col items-center cursor-pointer group opacity-60 hover:opacity-100 transition-opacity whitespace-nowrap">
+      <div class="w-8 h-8 flex items-center justify-center text-gray-700 group-hover:text-black">
+        <!-- Icon Placeholder -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      </div>
+      <span class="text-xs font-semibold mt-2 group-hover:text-black border-b-2 border-transparent group-hover:border-black pb-1">
+        {{ cat }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Properties Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div *ngFor="let prop of properties" class="flex flex-col cursor-pointer group" [routerLink]="['/property', prop.id]">
+      <!-- Image Carousel Mock -->
+      <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3">
+        <img [src]="getPrimaryImage(prop) || 'https://images.unsplash.com/photo-1542314831-c6a4d14d8373?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80'" 
+             class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" alt="Property">
+        <!-- Favorite Icon -->
+        <button class="absolute top-3 right-3 text-white hover:text-primary transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 stroke-white fill-black/20" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Details -->
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-gray-900 text-base truncate pr-2">{{ prop.location }}</h3>
+          <p class="text-gray-500 text-sm">{{ prop.title }}</p>
+          <p class="text-gray-500 text-sm">4-5 guests</p>
+          <div class="mt-1 flex items-baseline space-x-1">
+            <span class="font-semibold text-gray-900 text-base">${{ prop.pricePerNight }}</span>
+            <span class="text-gray-900 text-base">night</span>
+          </div>
+        </div>
+        <!-- Rating -->
+        <div class="flex items-center space-x-1 pt-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current text-gray-900" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <span class="text-sm text-gray-900 font-light">{{ prop.rating || 'New' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

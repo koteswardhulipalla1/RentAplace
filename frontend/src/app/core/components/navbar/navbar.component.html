@@ -1,0 +1,45 @@
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center cursor-pointer" routerLink="/">
+        <span class="text-primary text-3xl font-extrabold tracking-tight">RentAPlace</span>
+      </div>
+
+      <!-- Search Bar (Middle) -->
+      <div class="hidden md:flex flex-1 items-center justify-center px-8">
+        <div (click)="onSearchClick()" class="flex items-center w-full max-w-md bg-white border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-shadow px-4 py-2 cursor-pointer">
+          <div class="flex-grow text-sm font-semibold px-4 border-r border-gray-300">Anywhere</div>
+          <div class="flex-grow text-sm font-semibold px-4 border-r border-gray-300">Any week</div>
+          <div class="flex-grow text-sm text-gray-500 font-normal px-4">Add guests</div>
+          <div class="bg-primary p-2 rounded-full text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Menu (Auth/Profile) -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:block text-sm font-semibold text-gray-700 hover:bg-gray-100 rounded-full px-4 py-2 cursor-pointer transition-colors" routerLink="/owner-dashboard">
+          Rent out your home
+        </div>
+        
+        <!-- Profile Dropdown Button -->
+        <div (click)="toggleProfileMenu()" class="flex items-center space-x-2 border border-gray-300 rounded-full p-2 cursor-pointer hover:shadow-md transition-shadow bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <div class="bg-gray-500 rounded-full h-8 w-8 flex items-center justify-center text-white overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 relative mt-1" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</nav>

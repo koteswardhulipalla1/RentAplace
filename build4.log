@@ -1,0 +1,8 @@
+﻿C:\Users\HOME\Downloads\rentaplace\backend\RentAPlace.API\obj\Debug\net10.0\Microsoft.AspNetCore.OpenApi.SourceGenerators\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\OpenApiXmlCommentSupport.generated.cs(399,41): error CS0200: Property or indexer 'IOpenApiMediaType.Example' cannot be assigned to -- it is read only [C:\Users\HOME\Downloads\rentaplace\backend\RentAPlace.API\RentAPlace.API.csproj]
+C:\Users\HOME\Downloads\rentaplace\backend\RentAPlace.API\obj\Debug\net10.0\Microsoft.AspNetCore.OpenApi.SourceGenerators\Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator\OpenApiXmlCommentSupport.generated.cs(461,41): error CS0200: Property or indexer 'IOpenApiMediaType.Example' cannot be assigned to -- it is read only [C:\Users\HOME\Downloads\rentaplace\backend\RentAPlace.API\RentAPlace.API.csproj]
+
+Build FAILED.
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:03.48

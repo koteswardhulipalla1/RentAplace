@@ -1,0 +1,136 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" *ngIf="!loading && property">
+  
+  <!-- Title -->
+  <h1 class="text-2xl font-semibold text-gray-900 mb-2">{{ property.title }}</h1>
+  <div class="flex items-center text-sm text-gray-900 font-semibold mb-6 space-x-2">
+    <div class="flex items-center space-x-1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+      </svg>
+      <span>{{ property.rating || 5.0 }}</span>
+    </div>
+    <span>&middot;</span>
+    <span class="underline cursor-pointer">{{ property.location }}</span>
+  </div>
+
+  <!-- Image Gallery (4+ Images Desktop, Carousel Mobile) -->
+  <div class="grid relative grid-cols-4 grid-rows-2 gap-2 h-[400px] md:h-[500px] lg:h-[600px] max-h-[60vh] rounded-2xl overflow-hidden mb-12">
+    <!-- Primary Image -->
+    <div class="col-span-4 md:col-span-2 row-span-2 relative group cursor-pointer">
+      <img [src]="getImagesToDisplay()[0]" class="object-cover w-full h-full group-hover:brightness-95 transition-all">
+    </div>
+    <!-- Secondary Images (Hidden on mobile generally, but keeping simple for this display) -->
+    <div class="hidden md:block col-span-1 row-span-1 relative group cursor-pointer">
+      <img [src]="getImagesToDisplay()[1]" class="object-cover w-full h-full group-hover:brightness-95 transition-all">
+    </div>
+    <div class="hidden md:block col-span-1 row-span-1 relative group cursor-pointer">
+      <img [src]="getImagesToDisplay()[2]" class="object-cover w-full h-full group-hover:brightness-95 transition-all">
+    </div>
+    <div class="hidden md:block col-span-1 row-span-1 relative group cursor-pointer">
+      <img [src]="getImagesToDisplay()[3]" class="object-cover w-full h-full group-hover:brightness-95 transition-all">
+    </div>
+    <div class="hidden md:block col-span-1 row-span-1 relative group cursor-pointer">
+      <img [src]="getImagesToDisplay()[4]" class="object-cover w-full h-full group-hover:brightness-95 transition-all">
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+    <!-- Main Info -->
+    <div class="lg:col-span-2">
+      <div class="flex justify-between items-start pb-6 border-b border-gray-200">
+        <div>
+          <h2 class="text-2xl font-semibold text-gray-900 mb-1">Entire {{ property.propertyType | lowercase }} hosted by Host</h2>
+          <ol class="flex text-base text-gray-900" style="list-style: none; padding: 0;">
+            <li class="mr-1">{{ property.maxGuests }} guests &middot;</li>
+            <li class="mr-1">{{ property.bedrooms }} bedrooms &middot;</li>
+            <li class="mr-1">{{ property.bathrooms }} baths</li>
+          </ol>
+        </div>
+        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold uppercase">
+          H
+        </div>
+      </div>
+      
+      <!-- Description -->
+      <div class="py-8 border-b border-gray-200">
+        <p class="text-gray-700 text-base leading-relaxed whitespace-pre-line">{{ property.description }}</p>
+      </div>
+      
+      <!-- Amenities -->
+      <div class="py-8 border-b border-gray-200">
+        <h2 class="text-2xl font-semibold mb-6">What this place offers</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-center space-x-4 text-gray-700 text-lg" *ngIf="property.hasWiFi">
+             <span>Wifi</span>
+          </div>
+          <div class="flex items-center space-x-4 text-gray-700 text-lg" *ngIf="property.hasKitchen">
+             <span>Kitchen</span>
+          </div>
+          <div class="flex items-center space-x-4 text-gray-700 text-lg" *ngIf="property.hasPool">
+             <span>Private pool</span>
+          </div>
+          <div class="flex items-center space-x-4 text-gray-700 text-lg" *ngIf="property.hasParking">
+             <span>Free parking</span>
+          </div>
+          <div class="flex items-center space-x-4 text-gray-700 text-lg" *ngIf="property.hasAirConditioning">
+             <span>Air conditioning</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Booking Widget -->
+    <div class="lg:col-span-1">
+      <div class="sticky top-28 bg-white border border-gray-200 shadow-xl rounded-2xl p-6">
+        <div class="mb-4">
+          <span class="text-2xl font-bold text-gray-900">${{ property.pricePerNight }}</span>
+          <span class="text-gray-600 text-base"> night</span>
+        </div>
+        
+        <div class="border border-gray-400 rounded-lg overflow-hidden mb-4">
+            <div class="grid grid-cols-2 border-b border-gray-400">
+                <div class="px-3 py-2 border-r border-gray-400">
+                    <label class="block text-xs font-bold text-gray-900 uppercase">Check-in</label>
+                    <input type="date" class="w-full text-sm outline-none text-gray-700" />
+                </div>
+                <div class="px-3 py-2">
+                    <label class="block text-xs font-bold text-gray-900 uppercase">Checkout</label>
+                    <input type="date" class="w-full text-sm outline-none text-gray-700" />
+                </div>
+            </div>
+            <div class="px-3 py-2">
+                <label class="block text-xs font-bold text-gray-900 uppercase">Guests</label>
+                <select class="w-full text-sm outline-none bg-transparent">
+                    <option>1 guest</option>
+                    <option>2 guests</option>
+                </select>
+            </div>
+        </div>
+        
+        <button (click)="onReserve()" class="w-full btn-primary text-lg mb-4">Reserve</button>
+        <div class="text-center text-sm text-gray-500 mb-6">You won't be charged yet</div>
+        
+        <div class="flex justify-between text-base text-gray-600 mb-4">
+             <span class="underline">${{ property.pricePerNight }} x 5 nights</span>
+             <span>${{ property.pricePerNight * 5 }}</span>
+        </div>
+        
+        <div class="border-t border-gray-300 pt-4 flex justify-between font-bold text-gray-900 text-lg">
+             <span>Total</span>
+             <span>${{ property.pricePerNight * 5 }}</span>
+        </div>
+        
+      </div>
+      
+      <!-- Contact Host Button -->
+      <div class="mt-6 text-center">
+        <button class="underline font-semibold text-gray-900 hover:text-gray-700">Contact Host</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="flex justify-center items-center h-[60vh]">
+  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+</div>
